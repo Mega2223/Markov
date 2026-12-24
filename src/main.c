@@ -24,7 +24,7 @@ int main(int argc, char** argv){
         exit(-1);
     }
 
-    printf("Opening file %s", fileloc);
+    printf("Opening file %s.\n", fileloc);
     tokenize(fileloc);
 
     return 0;
