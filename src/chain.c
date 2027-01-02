@@ -8,10 +8,9 @@ typedef struct token {
     int is_final;
     int next_tokens_c;
     struct token* next_tokens;
-    float* token_prob;
-    int* token_count;
+    int* token_occurences; // Ocorrência da transição dessa token pra cada outra token
+    float* token_probs; // Recalculado conforme nova ocorrência
     char* word;
-    int word_len;
 } token;
 
 typedef struct chain {
@@ -28,9 +27,9 @@ chain* gen_chain(){
 
 token* gen_token(const char* word){
     token* ret = malloc(sizeof(token));
-    char* word_clone = word; // TODO quando eu violo o contrato ou algo assim
+    char* word_clone = malloc(sizeof(char) * strlen(word) + 1);
+    strcpy(word_clone, word);
     ret->word = word_clone;
-    ret->word_len = strlen(word);
     ret->is_final = 1;
     ret->next_tokens = NULL;
     ret->next_tokens_c = 0;
@@ -47,6 +46,30 @@ void add_token(chain* ch, token* tk){
     ch->tokens[ch->token_c] = *tk;
     free(prev_tokens);
     ch->token_c++;
+}
+
+// token* get_or_add_token(chain* ch, token* tk)
+// {
+//     for (int i = 0; i < ch->token_c; i++) {
+//         token* t = &ch->tokens[i];
+//         if (strcmp(t->word, tk->word) == 0)
+//             return t;
+//     }
+// }
+
+int get_token_index(chain* ch, const char* word)
+{
+    for (int i = 0; i < ch->token_c; ++i) {
+        token* t = &ch->tokens[i];
+        if (strcmp(t->word, word) == 0)
+            return i;
+    }
+    return -1;
+}
+
+void add_token_occurrence(token* from, char* word_to)
+{
+    int index; // a
 }
 
 int get_token_loc(chain* ch, char* word){
